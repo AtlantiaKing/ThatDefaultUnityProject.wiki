@@ -29,7 +29,7 @@ class TestAI : MonoBehavior
 			new()
 			{
 				new BehaviorConditional(IsEnemyAvailableToFollow),
-				new BehaviorAction(FollowEnemy()
+				new BehaviorAction(FollowEnemy)
 			}
 		));
 	}
