@@ -1,0 +1,14 @@
+# Welcome to the ThatDefaultUnityProject wiki!
+
+***
+
+### Summary of content
+- AI decision making
+   - BehaviorTree
+   - Finite State Machine (FSM)
+- Audio & Particle patch systems (Easy SFX and RFX implementation system)
+- MonoSingleton (Monobehavior Singleton baseclass)
+- Random Utils (Weighted random)
+- Common transform manipulation
+   - Transform mimic (Copy position and/or rotation and/or scale)
+   - LookAtCamera
