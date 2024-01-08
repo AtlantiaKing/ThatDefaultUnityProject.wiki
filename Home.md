@@ -1,7 +1,5 @@
 # Welcome to the ThatDefaultUnityProject wiki!
 
-***
-
 ### Summary of content
 - AI decision making
    - [BehaviorTree](https://github.com/AtlantiaKing/ThatDefaultUnityProject/wiki/BehaviorTree)
