@@ -8,6 +8,8 @@ To construct a flexible, decoupled and reusable form of game AI or decision maki
 All code is inside the `that.BT` namespace.
 
 Start with making a `Blackboard`, you can initialise it with all data that it may contain.
+The Blackboard is used to set data across a behavior. For example, remembering where the player last was seen in a previous frame. It is a sort of dictionary that requires you (when writing the code) to know what the type of what you request is.
+
 Initialise the `BehaviorTree` with the initialised `Blackboard` and the root behavior (a `BehaviorSelector` or `BehaviorSequence` is advised) and save this `BehaviorTree` instance to an appropriate object.
 Build up the root behavior with your behavior tree.
 To execute the `BehaviorTree`, call `BehaviorTree.Update()`.
@@ -25,11 +27,17 @@ class TestAI : MonoBehavior
 	{
 		Blackboard blackboard = new Blackboard();
 		blackboard.AddData("TestAI", default(TestAI));
-		_behaviorTree = new BehaviorTree(blackboard, new BehaviorSequence(
+		_behaviorTree = new BehaviorTree(blackboard, new BehaviorSelector(
 			new()
 			{
-				new BehaviorConditional(IsEnemyAvailableToFollow),
-				new BehaviorAction(FollowEnemy)
+				new BehaviorSequence(
+					new()
+					{
+						new BehaviorConditional(IsEnemyAvailableToFollow),
+						new BehaviorAction(FollowEnemy)
+					}
+				),
+				new BehaviorAction(WanderAround)
 			}
 		));
 	}
@@ -43,5 +51,15 @@ class TestAI : MonoBehavior
 
 	public static bool IsEnemyAvailableToFollow() { //... }
 	public static void FollowEnemy() { //... }
+	public static void WanderAround() { //... }
 }
 ```
+
+The following is a list of the nodes already in place. It is possible to make your own nodes by inheriting from one of the abstract base classes.
+- `BehaviorSelector`: Executes children from left to right until one succeeds
+- `BehaviorSequence`: Executes children from left to right until one fails
+- `BehaviorConditional`: Wrapper for a predicate
+- `BehaviorInvertConditional`: Wrapper for a predicate, returns opposite of what the predicate returns
+- `BehaviorAction`: Wrapper for a function that returns `BehaviorState` and takes the `Blackboard` as parameter
+
+To make your own, inherit from `Behavior` or `BehaviorComposite`
