@@ -13,6 +13,9 @@ Build up the root behavior with your behavior tree.
 To execute the `BehaviorTree`, call `BehaviorTree.Update()`.
 
 ```cs
+using UnityEngine;
+using that.BT;
+
 // EXAMPLE
 class TestAI : MonoBehavior
 {
