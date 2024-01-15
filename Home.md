@@ -3,7 +3,7 @@
 ### Summary of content
 - AI decision making
    - [BehaviorTree](https://github.com/AtlantiaKing/ThatDefaultUnityProject/wiki/BehaviorTree)
-   - Finite State Machine (FSM)
+   - [Finite State Machine (FSM)](https://github.com/AtlantiaKing/ThatDefaultUnityProject/wiki/FiniteStateMachine-(FSM))
 - Audio & Particle patch systems (Easy SFX and RFX implementation system)
 - MonoSingleton (Monobehavior Singleton baseclass)
 - Random Utils (Weighted random)
