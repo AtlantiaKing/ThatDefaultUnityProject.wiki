@@ -6,7 +6,7 @@
    - [Finite State Machine (FSM)](https://github.com/AtlantiaKing/ThatDefaultUnityProject/wiki/FiniteStateMachine-(FSM))
 - Audio & Particle patch systems (Easy SFX and RFX implementation system)
    - [Audiopatch](https://github.com/AtlantiaKing/ThatDefaultUnityProject/wiki/Audiopatch)
-   - Particlepatch
+   - [Particlepatch](https://github.com/AtlantiaKing/ThatDefaultUnityProject/wiki/Particlepatch)
 - MonoSingleton (Monobehavior Singleton baseclass)
 - Random Utils (Weighted random)
 - Common transform manipulation
